@@ -1,0 +1,16 @@
+import { chromium } from "playwright-core";
+const browser = await chromium.connectOverCDP("http://127.0.0.1:9222");
+const page = browser.contexts()[0].pages()[0];
+const input = page.locator(".search-input");
+await input.click();
+await input.press("Control+A");
+await page.keyboard.type("chrome", { delay: 60 });
+await page.waitForTimeout(700);
+console.log("typed value:", await input.inputValue());
+console.log("titles:", JSON.stringify((await page.locator(".row-title").allTextContents()).slice(0,3)));
+await input.press("Control+A");
+await page.keyboard.type("24 * 7 + 3", { delay: 40 });
+await page.waitForTimeout(700);
+console.log("typed value:", await input.inputValue());
+console.log("titles:", JSON.stringify((await page.locator(".row-title").allTextContents()).slice(0,3)));
+await browser.close();
